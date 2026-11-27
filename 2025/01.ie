@@ -1,0 +1,30 @@
+inp:int@ re_split("\n",
+  re_sub("R","",
+    re_sub("L","-",
+      read("01.txt"))))
+
+def part1(xs):
+    s:50
+    c:0
+    for i in xs:
+        s: (s + i) % 100
+        if s = 0:
+            c: c + 1
+    return c
+
+print(part1(inp))
+
+def part2(xs):
+    s: 50
+    c: 0
+    for i in xs:
+        dr: i / abs(i)
+        for o in range(abs(i)):
+            s: s + dr
+            if s % 100 = 0:
+              c: c + 1
+            s: s % 100
+    return c
+
+print(part2(inp))
+
