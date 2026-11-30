@@ -1,7 +1,4 @@
-inp:int@ re_split("\n",
-  re_sub("R","",
-    re_sub("L","-",
-      read("01.txt"))))
+inp:int@ read("01.txt").replace("L","-").replace("R","").split("\n")
 
 def part1(xs):
     s:50

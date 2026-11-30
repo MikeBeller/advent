@@ -29,5 +29,6 @@ p2check: {(mn;mx):x;
   gs: xs@ group nd;
   sum raze gcheck'[key gs; value gs]}
 
+/ gives a slightly wrong answer
 show sum raze p2check each inp;
 \\
