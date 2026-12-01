@@ -1,0 +1,2 @@
+inp: int@ read("01.txt").split("\n")
+
