@@ -1,0 +1,5 @@
+ps:read("02.txt")
+cb:{'r':0, 'o':1,'y':2,'g':3,'b':4,'v':5}
+def take(ii,xx): (lambda i: xx[i])@ ii
+def deltas(xx): xx[1:]-xx[:-1]
+print(sum(1 + (-1 + deltas(catenate([0],take(ps,cb))))% 6))
