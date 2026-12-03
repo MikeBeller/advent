@@ -2,9 +2,7 @@ xs: int@ read("01.txt").split("\n")
 cs:{}
 for x in xs:
     cs[x]: cs[x] and (cs[x]+1) or 1
-#sorted (and sort) silently ignore the comparison function
-#scs: sorted(zip(keys cs, values cs), lambda a,b: a[1] < b[1])
-# use asof_sort instead
-(vs,ks): asof_sort(int@ values cs, int@ keys cs)
+
+ks: sorted(keys cs, key: lambda k: cs[k])
 print(ks[-3] * ks[-2] * ks[-1])
 print(ks[0] * ks[1] * ks[2])
