@@ -17,6 +17,18 @@ for i = 1, #path do
     local c = code[path:sub(i,i)]
     cs[c+1] = cs[c+1] + 1
 end
-for i = 1,#cs do
-    print(i, cs[i])
+
+
+dst,pos = 0,1
+for i = 1, #path do
+    for j = 6,1,-1 do
+        local np = (pos + j - 1) % 6 + 1
+        if cs[np] > 0 then
+            cs[np] = cs[np] - 1
+            dst = dst + j
+            pos = np
+            break
+        end
+    end
 end
+print(dst)
