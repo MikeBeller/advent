@@ -1,5 +1,20 @@
-ps:read("02.txt")
+inp:read("02.txt")
 cb:{'r':0, 'o':1,'y':2,'g':3,'b':4,'v':5}
-def take(ii,xx): (lambda i: xx[i])@ ii
+ps:take(cb,list inp)
 def deltas(xx): xx[1:]-xx[:-1]
-print(sum(1 + (-1 + deltas(catenate([0],take(ps,cb))))% 6))
+print(sum(1 + (-1 + deltas(catenate([0],ps)))% 6))
+
+cs: len@ group(sorted ps)
+d:0
+p:0
+for i in range(len(ps)):
+  n: (p-(int@ keys cs)-1) % 6 + 1
+  ks: sorted(range(len(n)), key: lambda k: n[k])
+  i: ks[-1]
+  d += n[i]
+  k: (keys cs)[i]
+  cs[k] -= 1
+  if cs[k] = 0: del cs[k]
+  p: k
+print(d)
+
