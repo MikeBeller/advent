@@ -7,15 +7,12 @@ cs: count each group ps
 p:0
 d:0
 do[count ps;
-    cs:: k!cs k:where cs>0;
-    n:1 + (p-(key cs)-1) mod 6;
+    n:1 + (-1+p-(key cs)) mod 6;
     m:max n;
     d:: d + m;
     k: (key cs)[n?m];
     cs[k]: cs[k] - 1;
+    if[0=cs[k]; cs:cs _ k];
     p:: k]
 show d
-show cs
-
 \\
-
