@@ -4,7 +4,6 @@ inp = open("04.txt").read().splitlines()
 def matchl(pp, l):
     pp = list(pp)
     p = pp[:l]
-    i = 0
     r = math.ceil(len(pp)/l)
     for ii in range(0, r):
         i = ii * l
@@ -15,7 +14,6 @@ def matchl(pp, l):
                 p[j] = pp[i+j]
             if pp[i+j] != '?' and p[j] != pp[i+j]:
                 return False
-    print(pp,p)
     return True
 
 def plen(pp):
@@ -34,7 +32,6 @@ assert plen("??b?????") == 1
 def part1(inp):
     tot = 0
     for pp in inp:
-        print(plen(pp))
         tot += plen(pp)
     return tot
 
