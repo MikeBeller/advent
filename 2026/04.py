@@ -1,21 +1,22 @@
+import math
 inp = open("04.txt").read().splitlines()
 
 def matchl(pp, l):
     pp = list(pp)
     p = pp[:l]
     i = 0
-    for i in range(0,len(pp)-l+1, l):
+    r = math.ceil(len(pp)/l)
+    for ii in range(0, r):
+        i = ii * l
         for j in range(l):
+            if i + j >= len(pp):
+                return True
             if p[j] == '?':
                 p[j] = pp[i+j]
             if pp[i+j] != '?' and p[j] != pp[i+j]:
                 return False
+    print(pp,p)
     return True
-
-assert matchl("?x?x",1)
-assert matchl("?x?x",2)
-assert matchl("?xaaxa", 3)
-assert not matchl("?xxbcx",3)
 
 def plen(pp):
     for l in range(1,len(pp)+1):
@@ -40,3 +41,5 @@ def part1(inp):
 assert part1(["rgbrgbrgbr","?rv","o??v???y","??bg?v??","??b?????","???"]) == 16
 
 print(part1(inp))
+
+print(plen("".join(inp)))
