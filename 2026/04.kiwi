@@ -1,0 +1,27 @@
+assert:{$[x;1b;`assert+1]};
+qf:{x[& "?"=x]:x@ *& ~"?"=x; x};
+h:{q:qf x; &/ q=*q};
+inp: "\n"\ read["04.txt"];
+
+matchl:{[pp;l]
+    ps: pp@ . = (#pp)# !l;
+    (#ps)={[ps;c] $[c<#ps;h ps c;0b]}[ps](1+)/0
+  }
+
+assert matchl["rgbrgbrgbr";3];
+
+plen:{[pp] ({~ matchl[x;y]}[pp]) (1+)/1}
+
+assert plen["o??v???y"] = 5;
+assert plen["??bg?v??"] = 4;
+assert plen["??b?????"] = 1;
+assert plen["rgbrgbrgbr"] = 3;
+assert plen["????"] = 1;
+assert plen["??b?????"] = 1;
+
+show[+/ plen ' inp];
+
+/ part 2
+p2i: ""/ inp
+show[plen[p2i]];
+

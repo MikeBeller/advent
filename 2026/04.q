@@ -1,10 +1,11 @@
 assert:{if[not all x;'`assert]}
 qf:{x[where "?"=x]:x@ first where "?" <> x; x}
+h:{q:qf x; all q=first q};
 inp:read0 `:04.txt
 
 matchl:{[pp;l]
-  ps: pp@ value group (count pp)#til l;
-  all {all x = first x} each qf each ps
+    ps: pp@ value group (count pp)#til l;
+    count[ps]={[ps;c] $[c<count ps;h ps c;0b]}[ps](1+)/0
   }
 
 plen:{[pp] ({not matchl[x;y]}[pp]) (1+)/1}
